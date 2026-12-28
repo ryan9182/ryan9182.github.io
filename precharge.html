@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precharge board | Ryan Schoffstall</title>
+<meta name="description" content="A high-voltage precharge and relay control board for a Formula SAE electric car, designed in Altium.">
+<meta property="og:title" content="Precharge board | Ryan Schoffstall">
+<meta property="og:description" content="A high-voltage precharge and relay control board for a Formula SAE electric car, designed in Altium.">
+<meta property="og:image" content="https://ryan9182.github.io/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 26 26H6Z' fill='%23f5c400'/%3E%3Cpath d='M12.7 10h6.6l2.9 7H9.8Z' fill='%2323282d'/%3E%3Cpath d='M2 26h28v4H2Z' fill='%23f5c400'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><nav class="wrap"><a class="name" href="index.html">Ryan Schoffstall</a><a href="driverless.html">Driverless</a><a href="precharge.html" aria-current=page>Precharge board</a><a href="rocksat.html">RockSat-X</a></nav></header>
+
+<div class="title"><div class="wrap"><h1>Precharge board</h1>
+<p>Precharge and relay control board for Virginia Tech Motorsports' 2027 electric car. 554 V, designed to FSAE EV rules.</p>
+<dl class="meta"><div><dt>My role</dt><dd>Schematic, layout and bench testing</dd></div><div><dt>Built with</dt><dd>Altium, LTspice, oscilloscope</dd></div><div><dt>Status</dt><dd>V2 built, bench tested at low voltage</dd></div></dl></div></div>
+<main class="wrap">
+<section><div class="pinned"><img src="assets/board.jpg" width="1800" height="1215" alt="Top view of the precharge board, with the 12 volt side on the left and the high voltage side on the right"><span class="pin" style="left:58.1%;top:51.2%">1</span><span class="pin" style="left:89.5%;top:24.9%">2</span><span class="pin" style="left:20.5%;top:24.6%">3</span><span class="pin" style="left:13.6%;top:76.1%">4</span><span class="pin" style="left:21.5%;top:12.0%">5</span><span class="pin" style="left:23.6%;top:64.6%">6</span><span class="pin" style="left:20.2%;top:38.7%">7</span></div>
+<ol class="parts"><li><b>Precharge resistors</b>Two 3.3 kΩ in series, to limit current while the inverter charges.</li><li><b>Comparator</b>LM393. Trips when the inverter reaches about 96% of battery voltage.</li><li><b>Optocoupler</b>TLP185. Passes the comparator signal to the 12 V side.</li><li><b>Control relays</b>Switch the precharge relay and the main battery relay (AIR).</li><li><b>Isolated power supply</b>12 V to isolated 12 V, for the sensing circuit on the battery side.</li><li><b>High voltage relays</b>One for the precharge path. One disconnects the voltage sensing when the shutdown circuit opens.</li><li><b>Isolation gap</b>At least 4.5 mm between high and low voltage, marked on the silkscreen.</li></ol></section>
+<section><div class="split"><div><h2>What it does</h2>
+<p>The inverter has 180 µF of capacitance. If the battery connects while it's empty, the inrush current can weld the relays.</p>
+<p>The board charges it through 6.6 kΩ first, and the main relay can't close until the inverter is at about 96% of battery voltage.</p></div>
+<figure><svg class="chart" viewBox="0 0 720 326" role="img" aria-label="Bus voltage rising from 0 to 96 percent of the pack voltage in about 3.7 seconds">
+<path d="M62 270.0H702" stroke="#dfe3e7"/><text x="52" y="275.0" text-anchor="end">0</text><path d="M62 190.0H702" stroke="#dfe3e7"/><text x="52" y="195.0" text-anchor="end">200</text><path d="M62 110.0H702" stroke="#dfe3e7"/><text x="52" y="115.0" text-anchor="end">400</text><path d="M62 30.0H702" stroke="#dfe3e7"/><text x="52" y="35.0" text-anchor="end">600</text><text x="62.0" y="294" text-anchor="middle">0</text><text x="168.7" y="294" text-anchor="middle">1</text><text x="275.3" y="294" text-anchor="middle">2</text><text x="382.0" y="294" text-anchor="middle">3</text><text x="488.7" y="294" text-anchor="middle">4</text><text x="595.3" y="294" text-anchor="middle">5</text><text x="702.0" y="294" text-anchor="middle">6</text><text x="382" y="320" text-anchor="middle">seconds</text><text x="62" y="18">volts on the inverter</text>
+<path d="M62.0 270.0 L67.3 260.9 L72.7 252.1 L78.0 243.7 L83.3 235.7 L88.7 227.9 L94.0 220.5 L99.3 213.5 L104.7 206.6 L110.0 200.1 L115.3 193.9 L120.7 187.9 L126.0 182.1 L131.3 176.6 L136.7 171.3 L142.0 166.3 L147.3 161.4 L152.7 156.8 L158.0 152.3 L163.3 148.0 L168.7 143.9 L174.0 140.0 L179.3 136.2 L184.7 132.6 L190.0 129.1 L195.3 125.8 L200.7 122.6 L206.0 119.5 L211.3 116.6 L216.7 113.8 L222.0 111.1 L227.3 108.5 L232.7 106.0 L238.0 103.7 L243.3 101.4 L248.7 99.2 L254.0 97.1 L259.3 95.1 L264.7 93.2 L270.0 91.3 L275.3 89.6 L280.7 87.9 L286.0 86.2 L291.3 84.7 L296.7 83.2 L302.0 81.7 L307.3 80.4 L312.7 79.1 L318.0 77.8 L323.3 76.6 L328.7 75.4 L334.0 74.3 L339.3 73.2 L344.7 72.2 L350.0 71.2 L355.3 70.3 L360.7 69.4 L366.0 68.5 L371.3 67.7 L376.7 66.9 L382.0 66.1 L387.3 65.4 L392.7 64.7 L398.0 64.0 L403.3 63.4 L408.7 62.8 L414.0 62.2 L419.3 61.6 L424.7 61.1 L430.0 60.5 L435.3 60.0 L440.7 59.6 L446.0 59.1 L451.3 58.7 L456.7 58.2 L462.0 57.8 L467.3 57.4 L472.7 57.1 L478.0 56.7 L483.3 56.4 L488.7 56.0 L494.0 55.7 L499.3 55.4 L504.7 55.1 L510.0 54.9 L515.3 54.6 L520.7 54.3 L526.0 54.1 L531.3 53.9 L536.7 53.6 L542.0 53.4 L547.3 53.2 L552.7 53.0 L558.0 52.8 L563.3 52.6 L568.7 52.5 L574.0 52.3 L579.3 52.1 L584.7 52.0 L590.0 51.8 L595.3 51.7 L600.7 51.6 L606.0 51.4 L611.3 51.3 L616.7 51.2 L622.0 51.1 L627.3 51.0 L632.7 50.9 L638.0 50.8 L643.3 50.7 L648.7 50.6 L654.0 50.5 L659.3 50.4 L664.7 50.3 L670.0 50.2 L675.3 50.2 L680.7 50.1 L686.0 50.0 L691.3 49.9 L696.7 49.9 L702.0 49.8" fill="none" stroke="#1f5fe0" stroke-width="4" stroke-linejoin="round"/>
+<path d="M457.8 58.2V270" stroke="#343a40" stroke-width="2" stroke-dasharray="5 5"/>
+<circle cx="457.8" cy="58.2" r="8" fill="#f5c400" stroke="#343a40" stroke-width="3"/>
+<text x="471.8" y="92.2">96% at about 3.7 seconds,</text><text x="471.8" y="116.2">main relay can close</text></svg><figcaption>Calculated for 554 V, 6.6 kΩ and 180 µF.</figcaption></figure></div></section>
+
+<section><h2>Design notes</h2>
+<div class="choices">
+<div><h3>Isolation</h3>
+<p>All the voltage sensing is on the battery side with its own isolated supply. Only the comparator output crosses over, through the optocoupler.</p></div>
+<div><h3>Ratiometric comparison</h3>
+<p>The comparator checks the inverter against the battery instead of a fixed reference, so the trip point stays at 96% as the pack drains.</p></div>
+<div><h3>Open resistor fault</h3>
+<p>If a battery sense resistor fails open, the battery reads 0 V and precharge looks done. A second comparator checks that the battery voltage is there and blocks the signal if it isn't.</p></div>
+<div><h3>Hardware AND</h3>
+<p>The main relay needs both the vehicle controller's enable and the comparator signal. If either is missing, it stays open.</p></div>
+<div><h3>Shutdown circuit</h3>
+<p>The high voltage relay coils are powered from the car's shutdown circuit, so opening it drops all of them regardless of software.</p></div>
+<div><h3>Timing check</h3>
+<p>Precharge should take 3.7 s. Under 1 s or over 6 s means a fault. This will be handled by the vehicle controller and isn't written yet.</p></div>
+</div></section>
+
+<section><h2>Status</h2>
+<p>Version 1 was a full schematic and layout that I never built. Version 2 is a simpler two layer board. I built it and bench tested it on a low voltage supply over repeated 5 second cycles. To do that, I bypassed the resistors that step down the high voltage and fed the comparator the voltages I calculated it would see on the car.</p></section>
+<nav class="next" aria-label="More"><a href="driverless.html">LiDAR cone detection</a><a href="rocksat.html">RockSat-X horizon tracker</a></nav>
+</main>
+<footer><div class="wrap">
+<p>Email me at <a href="mailto:rschoffstall16@vt.edu">rschoffstall16@vt.edu</a></p>
+<ul class="links"><li><a href="https://github.com/ryan9182">GitHub</a></li><li><a href="https://www.linkedin.com/in/ryanschoffstall">LinkedIn</a></li></ul>
+</div></footer>
+<script src="site.js"></script>
+</body>
+</html>

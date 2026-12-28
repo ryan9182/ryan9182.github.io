@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RockSat-X | Ryan Schoffstall</title>
+<meta name="description" content="Horizon tracking software that flew on a NASA sounding rocket.">
+<meta property="og:title" content="RockSat-X | Ryan Schoffstall">
+<meta property="og:description" content="Horizon tracking software that flew on a NASA sounding rocket.">
+<meta property="og:image" content="https://ryan9182.github.io/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 26 26H6Z' fill='%23f5c400'/%3E%3Cpath d='M12.7 10h6.6l2.9 7H9.8Z' fill='%2323282d'/%3E%3Cpath d='M2 26h28v4H2Z' fill='%23f5c400'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><nav class="wrap"><a class="name" href="index.html">Ryan Schoffstall</a><a href="driverless.html">Driverless</a><a href="precharge.html">Precharge board</a><a href="rocksat.html" aria-current=page>RockSat-X</a></nav></header>
+
+<div class="title"><div class="wrap"><h1>RockSat-X horizon tracker</h1>
+<p>Camera software that tracked the Earth's horizon on a NASA sounding rocket, for Virginia Tech's RockSat-X team.</p>
+<dl class="meta"><div><dt>My role</dt><dd>Vision software</dd></div><div><dt>Built with</dt><dd>MicroPython, C, OpenCV, OpenMV H7+ camera board</dd></div><div><dt>Status</dt><dd>Flew on a NASA sounding rocket</dd></div></dl></div></div>
+<main class="wrap">
+<section><h2>What it does</h2>
+<p>RockSat-X flies student payloads on a NASA sounding rocket. My code found the edge between the Earth and space in each camera frame using brightness gradients and a least squares curve fit.</p>
+<figure><video src="assets/horizon.mp4" poster="assets/horizon.jpg" width="1280" height="718" autoplay muted loop playsinline aria-label="Video of the edge of the Earth from space, with a red line tracking the horizon"></video><figcaption>Early Python version running on footage from West Virginia University's RockSat-X team. The red line is the detected horizon. The flight version was in MicroPython and C.</figcaption></figure></section>
+
+<section><div class="split"><div><h2>Choosing the method</h2>
+<p>I compared three approaches, including a U-Net. The U-Net was too slow for the camera board, so I went with a rules-based method. My first version ran at about 5 fps, and the one that flew ran at about 24.</p></div>
+<div class="bars">
+<div><span>First version</span><i style="--v:1.71">about 5 fps</i></div>
+<div><span>What flew</span><i style="--v:8.22;--c:var(--yellow)">about 24 fps</i></div>
+</div></div></section>
+
+<section><h2>Other work</h2>
+<ul class="plain">
+<li>Wrote the gradient math in C for speed.</li>
+<li>Added failsafe logic for when the horizon leaves the frame.</li>
+<li>Presented progress to NASA engineers at mission reviews.</li>
+</ul></section>
+<nav class="next" aria-label="More"><a href="precharge.html">Precharge board</a><a href="driverless.html">LiDAR cone detection</a></nav>
+</main>
+<footer><div class="wrap">
+<p>Email me at <a href="mailto:rschoffstall16@vt.edu">rschoffstall16@vt.edu</a></p>
+<ul class="links"><li><a href="https://github.com/ryan9182">GitHub</a></li><li><a href="https://www.linkedin.com/in/ryanschoffstall">LinkedIn</a></li></ul>
+</div></footer>
+<script src="site.js"></script>
+</body>
+</html>

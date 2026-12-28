@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Driverless | Ryan Schoffstall</title>
+<meta name="description" content="LiDAR cone detection, a CUDA kernel and a ROS2 driving node for a Formula SAE driverless car.">
+<meta property="og:title" content="Driverless | Ryan Schoffstall">
+<meta property="og:description" content="LiDAR cone detection, a CUDA kernel and a ROS2 driving node for a Formula SAE driverless car.">
+<meta property="og:image" content="https://ryan9182.github.io/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 26 26H6Z' fill='%23f5c400'/%3E%3Cpath d='M12.7 10h6.6l2.9 7H9.8Z' fill='%2323282d'/%3E%3Cpath d='M2 26h28v4H2Z' fill='%23f5c400'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><nav class="wrap"><a class="name" href="index.html">Ryan Schoffstall</a><a href="driverless.html" aria-current=page>Driverless</a><a href="precharge.html">Precharge board</a><a href="rocksat.html">RockSat-X</a></nav></header>
+
+<div class="title"><div class="wrap"><h1>LiDAR cone detection</h1>
+<p>Formula SAE driverless tracks are marked with blue cones on the left and yellow cones on the right. This network finds them in LiDAR scans and classifies the color.</p>
+<dl class="meta"><div><dt>My role</dt><dd>Everything: model, training, CUDA kernel, ROS2 node</dd></div><div><dt>Built with</dt><dd>PyTorch, CUDA, TensorRT, ROS2, Python</dd></div><div><dt>Code</dt><dd><a href="https://github.com/ryan9182/fsae-driverless">On GitHub</a></dd></div></dl></div></div>
+<main class="wrap">
+<section>
+<ul class="facts top-facts">
+<li><b>0.94 F1</b>on held-out real LiDAR (1.0 is perfect)</li>
+<li><b>About 1 ms</b>preprocessing and inference on an RTX 4060 laptop</li>
+<li><b>13x faster</b>preprocessing with CUDA than with NumPy</li>
+</ul>
+<figure><img src="assets/prediction.png" width="1600" height="868" alt="A LiDAR scan with 13 cones, all circled as found, next to a map of the network's confidence"><figcaption>Left: detections on a real scan. Right: the network's confidence heatmap.</figcaption></figure></section>
+
+<section><h2>How it works</h2>
+<ol class="steps">
+<li><b>1. Scan</b>Raw LiDAR points, cropped to 20 x 20 m in front of the car.</li>
+<li><b>2. Pillars</b>A CUDA kernel groups the points into an 80 x 80 grid of 25 cm cells.</li>
+<li><b>3. Network</b>A PointPillars-style CNN with 376K parameters.</li>
+<li><b>4. Output</b>A position and color for each cone.</li>
+</ol>
+<p>LiDAR doesn't measure color, only intensity, and a cone at 20 m only gets a few points. I used dilated convolutions so the network can use the cones around it to classify the far ones. Depthwise separable convolutions keep it small, about 85% fewer parameters than the same layout with standard convolutions.</p></section>
+
+<section><div class="split"><div><h2>Results</h2>
+<p>Trained on 3,131 simulated scans from FSDS, then with 379 real scans from the coneScenes dataset added.</p>
+<p>A detection counts if it's within 15 cm of the label and the color is right.</p>
+<p>F1 combines precision (how many detections were right) and recall (how many of the cones were found).</p>
+<table><thead><tr><th>Training data</th><th class="n">Precision</th><th class="n">Recall</th><th class="n">F1</th></tr></thead>
+<tbody><tr><td>Simulation only</td><td class="n">0.85</td><td class="n">0.72</td><td class="n">0.78</td></tr>
+<tr class="best"><td>Simulation and real</td><td class="n">0.97</td><td class="n">0.91</td><td class="n">0.94</td></tr></tbody></table>
+<figcaption>Average of three training runs, tested on 1,004 real cone labels.</figcaption></div>
+<figure><img src="assets/misses.png" width="776" height="753" alt="A LiDAR scan from above where the network found 16 of 18 cones, with two missed and one the wrong color"><figcaption>A bad scan. Red dashed circles are missed cones and purple is the wrong color, all at 18 to 20 m.</figcaption></figure></div></section>
+
+<section><h2>Speed</h2>
+<p>Preprocessing was slower than the network, so I rewrote it as a CUDA kernel with one thread per point.</p>
+<div class="bars">
+<div><span>Preprocessing, NumPy</span><i style="--v:8.22">8.22 ms</i></div>
+<div><span>Preprocessing, CUDA</span><i style="--v:.64;--c:var(--yellow)">0.64 ms</i></div>
+<div><span>Network, PyTorch</span><i style="--v:2.27">2.27 ms</i></div>
+<div><span>Network, TensorRT FP16</span><i style="--v:.39;--c:var(--yellow)">0.39 ms</i></div>
+</div>
+<figcaption>Median on an RTX 4060 laptop. CUDA time includes copying to the GPU and back.</figcaption>
+<pre>int slot = atomicAdd(&amp;count[id], 1);
+if (slot >= 24) return;</pre>
+<p>Each thread uses <code>atomicAdd</code> to claim a slot in its cell, so the points never need to be sorted. Each cell holds up to 24 points.</p></section>
+
+<section><div class="split flip"><div><h2>Midline follower</h2>
+<p>A ROS2 node that builds a midline from the cone positions and follows it with pure pursuit.</p>
+<p>It uses the simulator's cone positions right now, not my network's detections.</p></div>
+<figure><video src="assets/lap.mp4" poster="assets/lap.jpg" width="960" height="600" autoplay muted loop playsinline aria-label="A simulated race car driving a lap between blue and yellow cones"></video><figcaption>One lap, about 42 seconds.</figcaption></figure></div></section>
+
+<section><h2>Problems I ran into</h2>
+<p>The first time I compared the sim-only model to the one with real data, I had scored them on different cones, so the numbers didn't mean much. I threw them out and ran both again on the same 1,004.</p>
+<p>My first version of the CUDA kernel had the y offset wrong. Once I fixed it, I ran it against the NumPy version on 112 real scans to make sure. 170,083 cells came out identical. The other 10 had a different point count because of points right on a cell boundary.</p>
+<p>When I first ran the midline follower, the car just sat there. The simulator only publishes the cone positions once, and it was doing that before my node had subscribed. I set the topic to transient local, so a node that joins late still gets the last message.</p></section>
+
+<section><h2>Next steps</h2>
+<ul class="plain">
+<li>Test on a different track. All the real data is from one.</li>
+<li>Run the follower on the network's detections.</li>
+<li>Time everything on the car's Jetson Orin Nano. Nothing has run on the car yet.</li>
+<li>SLAM.</li>
+</ul></section>
+<nav class="next" aria-label="More"><a href="https://github.com/ryan9182/fsae-driverless">Code on GitHub</a><a href="precharge.html">Precharge board</a></nav>
+</main>
+<footer><div class="wrap">
+<p>Email me at <a href="mailto:rschoffstall16@vt.edu">rschoffstall16@vt.edu</a></p>
+<ul class="links"><li><a href="https://github.com/ryan9182">GitHub</a></li><li><a href="https://www.linkedin.com/in/ryanschoffstall">LinkedIn</a></li></ul>
+</div></footer>
+<script src="site.js"></script>
+</body>
+</html>

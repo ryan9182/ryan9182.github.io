@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ryan Schoffstall</title>
+<meta name="description" content="Electrical Engineering student at Virginia Tech working on perception and electronics for a Formula SAE driverless car.">
+<meta property="og:title" content="Ryan Schoffstall">
+<meta property="og:description" content="Electrical Engineering student at Virginia Tech working on perception and electronics for a Formula SAE driverless car.">
+<meta property="og:image" content="https://ryan9182.github.io/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 26 26H6Z' fill='%23f5c400'/%3E%3Cpath d='M12.7 10h6.6l2.9 7H9.8Z' fill='%2323282d'/%3E%3Cpath d='M2 26h28v4H2Z' fill='%23f5c400'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><nav class="wrap"><a class="name" href="index.html">Ryan Schoffstall</a><a href="driverless.html">Driverless</a><a href="precharge.html">Precharge board</a><a href="rocksat.html">RockSat-X</a></nav></header>
+
+<div class="hero"><div class="wrap">
+<div class="intro"><h1>Ryan Schoffstall</h1>
+<div><p>Electrical Engineering student at Virginia Tech. I work on perception and electronics for our Formula SAE driverless car.</p>
+<ul class="links"><li><a href="mailto:rschoffstall16@vt.edu">rschoffstall16@vt.edu</a></li><li><a href="https://github.com/ryan9182">GitHub</a></li><li><a href="https://www.linkedin.com/in/ryanschoffstall">LinkedIn</a></li></ul></div></div>
+<figure><video src="assets/lap.mp4" poster="assets/lap.jpg" width="960" height="600" autoplay muted loop playsinline aria-label="A simulated race car driving a lap between blue and yellow cones"></video><figcaption>My ROS2 midline follower driving a lap in the Formula Student Driverless Simulator.</figcaption></figure>
+</div></div>
+
+<main>
+<div class="project"><div class="wrap">
+<div class="split">
+<div><h2><a href="driverless.html">LiDAR cone detection</a></h2>
+<p class="lead">A PointPillars-style network that finds the blue and yellow track cones in LiDAR scans. I also wrote a CUDA kernel for the preprocessing.</p>
+<p class="tools">PyTorch, CUDA, TensorRT, ROS2, Python</p>
+<a class="more" href="driverless.html">More on cone detection</a></div>
+<figure><img src="assets/detections.png" width="776" height="753" alt="A LiDAR scan seen from above, with 13 blue and yellow cones all circled in green"><figcaption>Detections on a real LiDAR scan, viewed from above. Green circles are correct.</figcaption></figure>
+</div>
+<ul class="facts">
+<li><b>0.94 F1</b>on held-out real LiDAR (1.0 is perfect)</li>
+<li><b>About 1 ms</b>preprocessing and inference on an RTX 4060 laptop</li>
+<li><b>13x faster</b>preprocessing with CUDA than with NumPy</li>
+</ul>
+</div></div>
+
+<div class="project"><div class="wrap split">
+<div><h2><a href="precharge.html">Precharge board</a></h2>
+<p class="lead">A high voltage board for our 2027 car. It charges the inverter through resistors and holds the main battery relay open until the voltages match.</p>
+<p class="tools">Altium, LTspice, high voltage design</p>
+<a class="more" href="precharge.html">More on the precharge board</a></div>
+<figure><img src="assets/board.jpg" width="1800" height="1215" alt="Top view of the precharge board, with the 12 volt side on the left and the high voltage side on the right"><figcaption>Version 2 in Altium.</figcaption></figure>
+</div></div>
+
+<div class="project"><div class="wrap split flip">
+<div><h2><a href="rocksat.html">RockSat-X horizon tracker</a></h2>
+<p class="lead">Camera software that tracked the Earth's horizon on a NASA sounding rocket flight. It ran at about 24 fps on an OpenMV H7+ board.</p>
+<p class="tools">MicroPython, C, OpenCV</p>
+<a class="more" href="rocksat.html">More on the horizon tracker</a></div>
+<figure><video src="assets/horizon.mp4" poster="assets/horizon.jpg" width="1280" height="718" autoplay muted loop playsinline aria-label="Video of the edge of the Earth from space, with a red line tracking the horizon"></video><figcaption>Early Python version. Footage from West Virginia University's RockSat-X team.</figcaption></figure>
+</div></div>
+
+<div class="project about"><div class="wrap">
+<div class="split top-split">
+<div><h2>About me</h2>
+<p class="lead">I'm a sophomore at Virginia Tech studying Electrical Engineering with a math minor. 3.9 GPA, graduating May 2029.</p>
+<p class="lead">Looking for a summer 2027 internship in autonomy, robotics or machine learning.</p></div>
+<div><p>I work on electrical and autonomy for Virginia Tech Motorsports' driverless team. I also wrote the camera software for our RockSat-X payload.</p>
+<p>In summer 2026 I interned in electrical engineering at Collins Aerospace. I automated a safety shutoff on production rigs and made 30+ power distribution drawings.</p></div>
+</div>
+<div class="choices three skills">
+<div><h3>Software</h3><p>Python, C++, C, ROS2, Docker, Git</p></div>
+<div><h3>Machine learning</h3><p>PyTorch, CUDA, TensorRT, OpenCV, LiDAR perception</p></div>
+<div><h3>Hardware</h3><p>Altium, PCB design, high voltage design, LTspice, soldering, oscilloscopes</p></div>
+</div></div></div>
+</main>
+<footer><div class="wrap">
+<p>Email me at <a href="mailto:rschoffstall16@vt.edu">rschoffstall16@vt.edu</a></p>
+<ul class="links"><li><a href="https://github.com/ryan9182">GitHub</a></li><li><a href="https://www.linkedin.com/in/ryanschoffstall">LinkedIn</a></li></ul>
+</div></footer>
+<script src="site.js"></script>
+</body>
+</html>
