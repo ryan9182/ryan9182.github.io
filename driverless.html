@@ -19,6 +19,11 @@
 <p>Formula SAE driverless tracks are marked with blue cones on the left and yellow cones on the right. This network finds them in LiDAR scans and classifies the color.</p>
 <dl class="meta"><div><dt>My role</dt><dd>Everything: model, training, CUDA kernel, ROS2 node</dd></div><div><dt>Built with</dt><dd>PyTorch, CUDA, TensorRT, ROS2, Python</dd></div><div><dt>Code</dt><dd><a href="https://github.com/ryan9182/fsae-driverless">On GitHub</a></dd></div></dl></div></div>
 <main class="wrap">
+<section><div class="split"><div><h2>The goal</h2>
+<p>Get Virginia Tech's first Formula SAE driverless car around a track on its own. It has to find the cones, work out where the track goes, and drive it.</p></div>
+<div><h2>Where I started</h2>
+<p>The team had never built a driverless car, so there was no code to start from. I was new to ROS2 and LiDAR. We also didn't have our own LiDAR data, so I started with a simulator.</p></div></div></section>
+
 <section>
 <ul class="facts top-facts">
 <li><b>0.94 F1</b>on held-out real LiDAR (1.0 is perfect)</li>
@@ -65,7 +70,7 @@ if (slot >= 24) return;</pre>
 <figure><video src="assets/lap.mp4" poster="assets/lap.jpg" width="960" height="600" autoplay muted loop playsinline aria-label="A simulated race car driving a lap between blue and yellow cones"></video><figcaption>One lap, about 42 seconds.</figcaption></figure></div></section>
 
 <section><h2>Problems I ran into</h2>
-<p>The first time I compared the sim-only model to the one with real data, I had scored them on different cones, so the numbers didn't mean much. I threw them out and ran both again on the same 1,004.</p>
+<p>The first time I compared the sim-only model to the one with real data, I scored them on different cones, so the numbers didn't mean much. I threw them out and ran both again on the same 1,004.</p>
 <p>My first version of the CUDA kernel had the y offset wrong. Once I fixed it, I ran it against the NumPy version on 112 real scans to make sure. 170,083 cells came out identical. The other 10 had a different point count because of points right on a cell boundary.</p>
 <p>When I first ran the midline follower, the car just sat there. The simulator only publishes the cone positions once, and it was doing that before my node had subscribed. I set the topic to transient local, so a node that joins late still gets the last message.</p></section>
 
